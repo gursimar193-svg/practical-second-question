@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Battery Health Monitor</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 250px; }
+        #battery-icon { font-size: 50px; transition: 0.3s; }
+        #percentage { font-size: 2.5rem; font-weight: bold; margin: 10px 0; }
+        .low { color: #e74c3c; }
+        .good { color: #2ecc71; }
+        button { cursor: pointer; padding: 8px 12px; border-radius: 5px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="battery-icon">🔋</div>
+        <div id="percentage">100%</div>
+        <p id="status-text">Discharging...</p>
+        <button onclick="chargeBattery()">Plug in Charger</button>
+    </div>
+
+    <script>
+        /**
+         * CONCEPT: MAPPING TO REACT HOOKS
+         * * 1. useState: This "level" variable is our state.
+         * 2. useEffect: The "setInterval" logic is our side effect.
+         **/
+
+        let level = 100; // This is our 'State'
+
+        // This function acts like the 'Render' logic
+        function updateUI() {
+            const display = document.getElementById('percentage');
+            const icon = document.getElementById('battery-icon');
+            
+            display.innerText = level + "%";
+            
+            if (level < 20) {
+                display.className = 'low';
+                icon.style.opacity = "0.5";
+            } else {
+                display.className = 'good';
+                icon.style.opacity = "1";
+            }
+        }
+
+        // This is our 'Side Effect' (Runs automatically in the background)
+        const sideEffectTimer = setInterval(() => {
+            if (level > 0) {
+                level -= 1; // Change state
+                updateUI(); // Re-render
+            }
+        }, 1000);
+
+        // Interaction to update state manually
+        function chargeBattery() {
+            level = 100;
+            updateUI();
+            alert("Battery Charged!");
+        }
+    </script>
+</body>
+</html>
